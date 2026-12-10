@@ -210,13 +210,31 @@ public ?string $publishedAt = null;
 // Transfer FormModel → AR: "2025-02-01" becomes DateTimeImmutable
 ```
 
+With accessors on the form model, the setter and the getter both carry the attribute and stay `?string`:
+```php
+#[Bridge(format: 'Y-m-d')]
+public function setDateStart(?string $dateStart): void
+{
+    $this->dateStart = $dateStart;
+}
+
+#[Bridge(format: 'Y-m-d')]
+public function getDateStart(): ?string
+{
+    return $this->dateStart;
+}
+```
+
 ### Type Override
 
-When reflection can't detect the type (mixed, inherited, etc.):
+`type` forces the type of both ends of the bridge, for when reflection reads none (untyped, `mixed`):
 ```php
-#[Bridge(type: 'DateTimeImmutable', format: 'Y-m-d')]
-public ?string $createdAt = null;
+// the value is cast to int in both directions
+#[Bridge(type: 'int')]
+public mixed $position = null;
 ```
+
+It does not convert between two types: a date stays a `?string` with a `format` on the form model, as above.
 
 ### Extract Data
 
@@ -343,7 +361,7 @@ Yii's default Hydrator doesn't handle `elastics`. Bridge includes `ElasticHydrat
 1. **Always use `#[Bridge]`** — unmarked properties don't transfer
 2. **Specify format for dates** — or get "Y-m-d H:i:s" default
 3. **Use scenarios** — don't transfer everything everywhere
-4. **Always add rules** — Bridge doesn't transfer Form -> AR if property has no validation rules
+4. **Always add rules** — `load()` only hydrates properties carrying a validation rule; `populateModel()` transfers every Bridge property active in the scenario, rule or not
 5. **Validate before populate** — Bridge doesn't validate, it transfers
 
 ## License
