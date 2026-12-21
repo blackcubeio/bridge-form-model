@@ -12,7 +12,7 @@
 | Transfer | `Components\Bridge` (endpoints of one bridged name per class), `Mappers\Mapper` (one transfer with conversion) |
 | Elastic | `ElasticHydrator` (hydrates the virtual properties before `Yiisoft\Hydrator\Hydrator`) |
 | Extraction | `Interfaces\ExtractDataInterface`, `Traits\ExtractDataTrait` |
-| Requires | PHP ^8.2, `ext-intl`, `blackcube/active-record` ^1.0, `blackcube/injector` ^1.0, `yiisoft/active-record` ^1.1, `yiisoft/db` ^2.1, `yiisoft/form-model` ^1.1, `yiisoft/hydrator` ^1.6 |
+| Requires | PHP ^8.2, `ext-intl`, `blackcube/active-record` ^1.0, `blackcube/injector` ^1.0, `yiisoft/active-record` ^1.1, `yiisoft/db` ^2.1, `yiisoft/form-model` ^1.1, `yiisoft/hydrator` ^1.6, `yiisoft/validator` ^2.6 |
 | Yii config | No config-plugin. The application provides `Yiisoft\Validator\ValidatorInterface` in the container and initializes `Injector`. |
 | License | BSD-3-Clause |
 

@@ -35,7 +35,8 @@
         "yiisoft/active-record": "^1.1",
         "yiisoft/db": "^2.1",
         "yiisoft/form-model": "^1.1",
-        "yiisoft/hydrator": "^1.6"
+        "yiisoft/hydrator": "^1.6",
+        "yiisoft/validator": "^2.6"
     },
     "require-dev": {
         "codeception/codeception": "^5.3",
