@@ -77,7 +77,7 @@ $reloaded->load($data, '');
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `name` | `?string` | Canonical name (maps to a different target name) |
-| `type` | `?string` | Override detected type (e.g. `'DateTimeImmutable'`) |
+| `type` | `?string` | Force the type of both ends when reflection reads none (e.g. `'int'` on a `mixed` property) |
 | `format` | `?string` | Date format for conversion (e.g. `'Y-m-d'`) |
 | `property` | `string\|false\|null` | Explicit target property (`false` to skip) |
 | `getter` | `?string` | Explicit target getter method |
@@ -93,7 +93,7 @@ Target accessor auto-detection order: `setName()` / `getName()` / `isName()` / `
 
 ### Bridge (internal)
 
-Manages endpoints for a single bridged property between two classes. Stores getter/setter/property references, types, formats, nullability, elastic flag, meta, and validation rules for each class endpoint.
+Manages endpoints for a single bridged property between two classes. Stores getter/setter/property references, types, formats, nullability and elastic flag for each class endpoint, plus one set of meta and validation rules for the whole bridge.
 
 | Method | Description |
 |--------|-------------|

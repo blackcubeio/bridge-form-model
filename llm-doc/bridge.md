@@ -24,7 +24,7 @@ Only public, non-static properties and methods of the form are scanned. For each
 
 A bridge is kept only when at least one target accessor or property was found (`:619`, `:694`, `:749`); otherwise the attribute is ignored. A method whose name has no `get`/`set`/`is` prefix is treated as a setter under its full name (`:676-678`).
 
-Types: the form side takes the property type, the method return type or the first parameter type; the target side takes the getter return type, the setter first parameter type or the property type, in that order (`:633-654`, `:708-724`, `:763-776`). Nullability follows the same source. `type` overrides both.
+Types: the form side takes the property type or the getter return type; a form setter takes only `type` (else none) and is never nullable (`:758-760`); the target side takes the getter return type, the setter first parameter type or the property type, in that order (`:633-654`, `:708-724`, `:763-776`). Nullability follows the same source. `type` overrides both.
 
 ## `Components\Bridge` (`src/Components/Bridge.php`)
 
@@ -51,7 +51,7 @@ Reads through the source endpoint, converts, writes through the target endpoint:
 | non-null → `int`, `float`, `string`, `bool` | PHP cast |
 | anything else | as is |
 
-Exceptions thrown here surface in `transfer()` of the form model, which swallows them (`src/BridgeFormModel.php:324-330`).
+Exceptions thrown here surface in `transfer()` of the form model, which swallows only `LogicException`, `RuntimeException` and `TypeError` (`src/BridgeFormModel.php:328`).
 
 ## `#[IntOrNull]` (`src/Attributes/IntOrNull.php`)
 

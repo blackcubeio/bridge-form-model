@@ -40,4 +40,4 @@ A GET form (search, filter) loads without scope: `$form->load($request->getQuery
 
 ## Tests
 
-Codeception suites `Bridge`, `BridgeFormModel`, `Mapper` (no database) and `Elastic`, `Integration` (MySQL through `tests/Support/MysqlHelper.php`, `DatabaseCestTrait`, migration `tests/Support/Migrations/M000000000000CreateTestContents.php`); `vendor/bin/codecept run` runs them all.
+Codeception suites `Bridge`, `BridgeFormModel`, `Elastic`, `Mapper` (no database) and `Integration` (MySQL through `tests/Support/MysqlHelper.php`, `DatabaseCestTrait`, migration `tests/Support/Migrations/M000000000000CreateTestContents.php`); `vendor/bin/codecept run` runs them all.
