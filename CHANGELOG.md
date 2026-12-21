@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Declares the packages its code uses and used to receive through other dependencies: `yiisoft/validator`.
+
 ## [1.1.0] - 2026-12-02
 
 ## [1.0.0] - 2026-10-25
