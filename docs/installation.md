@@ -14,3 +14,4 @@ composer require blackcube/bridge-form-model
 - `yiisoft/db ^2.1`
 - `yiisoft/form-model ^1.1`
 - `yiisoft/hydrator ^1.6`
+- `yiisoft/validator ^2.6`

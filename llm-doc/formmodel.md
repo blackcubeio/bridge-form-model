@@ -17,7 +17,7 @@ All references: `src/BridgeFormModel.php`.
 
 `load(mixed $data, ?string $scope = null): bool` (`:190-200`): `$scope` defaults to `getFormName()` (the short class name, from `FormModel`); `''` means the data array itself; returns `false` when `$data[$scope]` is not an array. Hydration = `FormHydrator::populate($this, $data, scope: $scope)` with `strict = null`, so the map is the list of properties with rules: the rules found by attributes on the form plus `getRules()` (`vendor/yiisoft/form-model/src/FormHydrator.php:263-298`). Consequences:
 
-- a field hydrates only if it is in the active scenario and has a rule in `rules()` (or an Elastic rule);
+- a field hydrates only if it carries a rule attribute, or is in the active scenario with a rule in `rules()` (or an Elastic rule);
 - a GET form loads with `load($queryParams, '')`;
 - keys outside the map are ignored (`ArrayData` strict).
 

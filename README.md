@@ -73,6 +73,7 @@ declare(strict_types=1);
 
 namespace App\Model;
 
+use DateTimeImmutable;
 use Yiisoft\ActiveRecord\ActiveRecord;
 
 class Product extends ActiveRecord
@@ -110,6 +111,9 @@ namespace App\Form;
 
 use Blackcube\BridgeFormModel\Attributes\Bridge;
 use Blackcube\BridgeFormModel\BridgeFormModel;
+use Yiisoft\Validator\Rule\Length;
+use Yiisoft\Validator\Rule\Number;
+use Yiisoft\Validator\Rule\Required;
 
 class ProductForm extends BridgeFormModel
 {
@@ -197,7 +201,7 @@ $form->setScenario(ProductForm::SCENARIO_EDIT);
 
 ### Date Conversion
 
-`DateTimeImmutable` ↔ `string` conversion is automatic when you specify a format:
+`DateTimeImmutable` ↔ `string` conversion is automatic; `format` sets the string format (default `Y-m-d H:i:s`):
 ```php
 // AR has DateTimeImmutable
 protected ?DateTimeImmutable $publishedAt = null;
@@ -262,7 +266,6 @@ Bridge works transparently with the Elastic dynamic properties of [blackcube/act
 ```php
 class Product extends ActiveRecord implements ElasticInterface
 {
-    use MagicComposeActiveRecordTrait;
     use ElasticTrait;
     
     // Regular properties...
@@ -338,7 +341,7 @@ public string $name = '';
 | `name` | `?string` | Canonical name (for fusion) |
 | `type` | `?string` | Override detected type |
 | `format` | `?string` | Date format for conversion |
-| `property` | `string|false|null` | Explicit target property (`false` skips the target) |
+| `property` | `string|false|null` | Explicit target property (`false` turns off the property fallback: with no getter, reads give `null`; with no setter, writes do nothing) |
 | `getter` | `?string` | Explicit target getter |
 | `setter` | `?string` | Explicit target setter |
 
