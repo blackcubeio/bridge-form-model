@@ -6,7 +6,7 @@
 |---|---|---|
 | Scenarios and rules | `scenarios()`, `rules()` (public, meant to be overridden) | every concrete form |
 | Target accessors | `#[Bridge(getter:, setter:, property:)]` | names that differ between form and model, `property: false` to make a bridge read-only or write-only on the model |
-| Types | `#[Bridge(type:)]` | untyped or `mixed` ends, forced `DateTimeImmutable` |
+| Types | `#[Bridge(type:)]` | untyped or `mixed` ends; the type applies to both ends, so it converts nothing: a date is a `?string` form side with `format` |
 | Transfer filter | `protected transfer(object $from, object $to, bool $filter = true)` | log or rethrow the swallowed exceptions, add a post-transfer hook |
 | Active fields | `protected getActiveFields()`, `protected getElasticAttributeNames()` | other scenario semantics |
 | Labels, hints, placeholders | `getPropertyLabel()`, `getPropertyHint()`, `getPropertyPlaceholder()` (public, from `FormModel`) | translations, non-schema sources |

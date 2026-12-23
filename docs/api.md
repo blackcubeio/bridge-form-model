@@ -28,7 +28,7 @@ Abstract form model that bridges data between FormModel and ActiveRecord using `
 | `rules()` | Define validation rules (override in subclass) |
 | `getRules()` | Get rules filtered by active scenario + elastic rules |
 | `getProperties()` | Get all Bridge components |
-| `getData()` | Get all property values as array |
+| `getData()` | Values of the bridged properties as an array (before init: values of the `#[Bridge]` getters) |
 
 ### Elastic support
 
@@ -77,9 +77,9 @@ $reloaded->load($data, '');
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `name` | `?string` | Canonical name (maps to a different target name) |
-| `type` | `?string` | Override detected type (e.g. `'DateTimeImmutable'`) |
+| `type` | `?string` | Force the type of both ends when reflection reads none (e.g. `'int'` on a `mixed` property) |
 | `format` | `?string` | Date format for conversion (e.g. `'Y-m-d'`) |
-| `property` | `string\|false\|null` | Explicit target property (`false` to skip) |
+| `property` | `string\|false\|null` | Explicit target property (`false` turns off the property fallback: with no getter, reads give `null`; with no setter, writes do nothing) |
 | `getter` | `?string` | Explicit target getter method |
 | `setter` | `?string` | Explicit target setter method |
 
@@ -93,7 +93,7 @@ Target accessor auto-detection order: `setName()` / `getName()` / `isName()` / `
 
 ### Bridge (internal)
 
-Manages endpoints for a single bridged property between two classes. Stores getter/setter/property references, types, formats, nullability, elastic flag, meta, and validation rules for each class endpoint.
+Manages endpoints for a single bridged property between two classes. Stores getter/setter/property references, types, formats, nullability and elastic flag for each class endpoint, plus one set of meta and validation rules for the whole bridge.
 
 | Method | Description |
 |--------|-------------|
